@@ -1,0 +1,439 @@
+.practice-wrap {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 24px;
+  padding: 28px;
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.hero-kicker {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary);
+  margin: 0 0 8px;
+}
+
+.hero h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.hero-desc {
+  margin: 0;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.hero-stats {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.hero-stat {
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  text-align: center;
+}
+
+.hero-stat__value {
+  display: block;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+}
+
+.hero-stat__label {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-end;
+  padding: 20px 24px;
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+
+.filter-group label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.filter-group select {
+  appearance: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  min-width: 160px;
+}
+
+.filters__meta {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.practice-card {
+  position: relative;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.practice-card .card-meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.practice-card .card-desc {
+  margin: 0;
+  color: color-mix(in oklab, var(--text) 82%, transparent);
+  line-height: 1.55;
+}
+
+.practice-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.practice-tags li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.level-badge {
+  background: color-mix(in oklab, var(--primary) 16%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  font-weight: 600;
+}
+
+.practice-card .card-actions {
+  margin-top: auto;
+}
+
+#practice-empty {
+  text-align: center;
+}
+
+.dialog--session {
+  max-width: min(760px, 95vw);
+  border-radius: 20px;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.session-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.session-header h3 {
+  margin: 4px 0 0;
+}
+
+.session-level {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.session-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 28px 0;
+}
+
+.session-progress__bar {
+  flex: 1 1 auto;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+#session-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), color-mix(in oklab, var(--primary) 45%, #7df7ff));
+  transition: width 0.25s ease;
+}
+
+#session-progress-label {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.session-body {
+  padding: 20px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.session-context {
+  background: color-mix(in oklab, var(--primary) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary) 28%, transparent);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.session-question {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.session-audio audio {
+  width: 100%;
+}
+
+.session-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.session-option {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.session-option:hover {
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.session-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.session-option__label {
+  flex: 1;
+  line-height: 1.5;
+}
+
+.session-option.correct {
+  border-color: color-mix(in oklab, #2dffb4 60%, transparent);
+  background: color-mix(in oklab, #2dffb4 18%, transparent);
+}
+
+.session-option.wrong {
+  border-color: color-mix(in oklab, var(--danger) 60%, transparent);
+  background: color-mix(in oklab, var(--danger) 14%, transparent);
+}
+
+.session-result {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.session-result.success {
+  background: color-mix(in oklab, #2dffb4 20%, transparent);
+  color: color-mix(in oklab, #0b6b58 80%, black);
+}
+
+.session-result.error {
+  background: color-mix(in oklab, var(--danger) 20%, transparent);
+  color: color-mix(in oklab, var(--danger) 90%, black);
+}
+
+.session-hint {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.session-explanation {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklab, var(--primary) 30%, transparent);
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  line-height: 1.6;
+}
+
+.session-summary {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.session-summary h3 {
+  margin: 0;
+}
+
+.session-summary__score {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.session-summary__remark {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.session-summary__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.summary-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+}
+
+.summary-item header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.summary-question {
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+
+.summary-item.correct {
+  border-color: color-mix(in oklab, #2dffb4 45%, transparent);
+}
+
+.summary-item.wrong {
+  border-color: color-mix(in oklab, var(--danger) 55%, transparent);
+}
+
+.summary-item .summary-answer {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.summary-item .summary-explain {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.session-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 28px 24px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters__meta {
+    margin-left: 0;
+  }
+
+  .session-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .session-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .practice-wrap {
+    padding: 0 12px 48px;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .session-body,
+  .session-summary,
+  .session-header,
+  .session-progress,
+  .session-actions {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
