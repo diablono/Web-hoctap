@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luyện đề JLPT - Kho Học Tập</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./practice.css" />
+  <link rel="icon" href="../favicon.png" />
+  <meta name="theme-color" content="#151923" />
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📚</span>
+      <h1>Kho Học Tập</h1>
+    </div>
+
+    <div class="actions">
+      <button id="toggle-theme" class="btn" title="Chuyển theme" aria-label="Chuyển theme">🌓</button>
+
+      <div class="search-group">
+        <input id="jp-search" type="search" placeholder="Tìm theo tiêu đề, #tag hoặc nội dung..." autocomplete="off" />
+        <button id="jp-clear-search" class="btn btn-ghost" title="Xoá tìm kiếm" aria-label="Xoá tìm kiếm">✖</button>
+      </div>
+
+      <button id="btn-login" class="btn">Đăng nhập</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <span class="logo">🎌</span>
+      <h2>Menu</h2>
+    </div>
+
+    <nav class="sidebar__nav">
+      <a href="../index.html"><span class="icon">👤</span><span class="label">Cá nhân</span></a>
+      <a href="#"><span class="icon">✨</span><span class="label">Khám phá</span></a>
+      <a href="#"><span class="icon">#</span><span class="label">#chart</span></a>
+      <a href="../Videos/videos.html"><span class="icon">📻</span><span class="label">Video</span></a>
+
+      <a href="#"><span class="icon">⭐</span><span class="label">Yêu Thích</span></a>
+
+      <details class="sidebar__group" id="lang-group">
+        <summary><span class="icon">🌐</span><span class="label">Ngôn ngữ</span></summary>
+        <div class="submenu">
+          <a href="#" data-lang="en"><span>🇬🇧</span> Tiếng Anh</a>
+          <a href="#" data-lang="ja"><span>🇯🇵</span> Tiếng Nhật</a>
+          <a href="#" data-lang="zh"><span>🇨🇳</span> Tiếng Trung</a>
+        </div>
+      </details>
+
+      <a href="../materials-web/materials.html"><span class="icon">📂</span><span class="label">Materials</span></a>
+      <a href="#"><span class="icon">🏆</span><span class="label">Quan Tâm</span></a>
+      <a href="#"><span class="icon">🎥</span><span class="label">Đặc biệt</span></a>
+      <a href="./practice.html" class="active"><span class="icon">📝</span><span class="label">Luyện JLPT</span></a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="practice-wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="hero-kicker">JLPT Practice Hub</p>
+        <h2 id="hero-title">Luyện đề tiếng Nhật theo cấp độ JLPT</h2>
+        <p class="hero-desc">
+          Chọn bộ đề theo kỹ năng, làm bài trực tiếp trên trang và xem giải thích chi tiết.
+          Nội dung được thiết kế gọn, phù hợp cho việc ôn luyện hằng ngày.
+        </p>
+      </div>
+      <div class="hero-stats" aria-label="Thống kê nhanh">
+        <div class="hero-stat">
+          <span class="hero-stat__value" id="stat-sets">0</span>
+          <span class="hero-stat__label">bộ đề</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat__value" id="stat-questions">0</span>
+          <span class="hero-stat__label">câu hỏi</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat__value" id="stat-levels">0</span>
+          <span class="hero-stat__label">cấp độ JLPT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Bộ lọc đề">
+      <div class="filter-group">
+        <label for="filter-level">Cấp độ</label>
+        <select id="filter-level">
+          <option value="all">Tất cả</option>
+          <option value="N5">JLPT N5</option>
+          <option value="N4">JLPT N4</option>
+          <option value="N3">JLPT N3</option>
+          <option value="N2">JLPT N2</option>
+          <option value="N1">JLPT N1</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-skill">Kỹ năng</label>
+        <select id="filter-skill">
+          <option value="all">Tất cả</option>
+          <option value="Từ vựng">Từ vựng</option>
+          <option value="Ngữ pháp">Ngữ pháp</option>
+          <option value="Đọc hiểu">Đọc hiểu</option>
+          <option value="Nghe hiểu">Nghe hiểu</option>
+          <option value="Tổng hợp">Tổng hợp</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-time">Thời lượng</label>
+        <select id="filter-time">
+          <option value="all">Tất cả</option>
+          <option value="15">≤ 15 phút</option>
+          <option value="30">≤ 30 phút</option>
+          <option value="45">≤ 45 phút</option>
+          <option value="60">≤ 60 phút</option>
+        </select>
+      </div>
+      <div class="filters__meta">
+        <span id="filter-count">0 bộ đề được hiển thị</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="practice-heading">
+      <div class="page-header">
+        <h2 id="practice-heading">Bộ đề luyện tập</h2>
+        <button id="btn-random-set" class="btn btn-primary">🎯 Chọn ngẫu nhiên</button>
+      </div>
+      <div id="practice-grid" class="grid" role="list"></div>
+      <p id="practice-empty" class="empty" hidden>
+        Không tìm thấy bộ đề phù hợp. Hãy thử điều chỉnh bộ lọc hoặc từ khoá tìm kiếm.
+      </p>
+    </section>
+  </main>
+
+  <!-- Dialog: luyện đề -->
+  <dialog id="session-dialog" class="dialog dialog--session" aria-labelledby="session-title">
+    <header class="session-header">
+      <div>
+        <p class="session-level" id="session-level"></p>
+        <h3 id="session-title">Luyện đề</h3>
+      </div>
+      <button id="session-close" class="btn" aria-label="Đóng">✖</button>
+    </header>
+
+    <div class="session-progress" aria-live="polite">
+      <div class="session-progress__bar">
+        <div id="session-progress-bar"></div>
+      </div>
+      <span id="session-progress-label">0/0</span>
+    </div>
+
+    <section id="session-body" class="session-body">
+      <div class="session-context" id="session-context"></div>
+      <p class="session-question" id="session-question"></p>
+      <div id="session-audio" class="session-audio" hidden></div>
+      <div id="session-options" class="session-options" role="list"></div>
+      <p id="session-hint" class="session-hint" hidden></p>
+      <div id="session-result" class="session-result" hidden></div>
+      <div id="session-explanation" class="session-explanation" hidden></div>
+    </section>
+
+    <section id="session-summary" class="session-summary" hidden></section>
+
+    <footer class="session-actions">
+      <button id="session-check" class="btn btn-primary">Kiểm tra</button>
+      <button id="session-next" class="btn" disabled>Câu tiếp</button>
+      <button id="session-restart" class="btn btn-ghost" hidden>Làm lại bộ đề</button>
+    </footer>
+  </dialog>
+
+  <!-- Dialog: Login -->
+  <dialog id="login-dialog" class="dialog" aria-labelledby="login-title">
+    <form id="login-form" method="dialog" novalidate>
+      <h3 id="login-title">Đăng nhập</h3>
+
+      <div class="form-row">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+
+      <div class="form-row">
+        <label for="login-password">Mật khẩu</label>
+        <input id="login-password" type="password" placeholder="Tối thiểu 6 ký tự" minlength="6" required autocomplete="current-password" />
+      </div>
+
+      <p id="login-error" class="form-error" hidden></p>
+
+      <menu class="dialog-actions">
+        <button value="cancel" class="btn">Huỷ</button>
+        <button id="login-submit" class="btn btn-primary" value="default">Đăng nhập</button>
+      </menu>
+
+      <p style="margin:8px 0 0; font-size:14px">
+        Chưa có tài khoản?
+        <a href="#" id="login-to-signup">Đăng ký</a>
+      </p>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Signup -->
+  <dialog id="signup-dialog" class="dialog" aria-labelledby="signup-title">
+    <form id="signup-form" method="dialog" novalidate>
+      <h3 id="signup-title">Tạo tài khoản</h3>
+
+      <div class="form-row">
+        <label for="signup-email">Email</label>
+        <input id="signup-email" type="email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+
+      <div class="form-row">
+        <label for="signup-password">Mật khẩu</label>
+        <input id="signup-password" type="password" placeholder="Tối thiểu 6 ký tự" minlength="6" required autocomplete="new-password" />
+      </div>
+
+      <div class="form-row">
+        <label for="signup-password2">Nhập lại mật khẩu</label>
+        <input id="signup-password2" type="password" placeholder="Nhập lại mật khẩu" minlength="6" required autocomplete="new-password" />
+      </div>
+
+      <p id="signup-error" class="form-error" hidden></p>
+
+      <menu class="dialog-actions">
+        <button value="cancel" class="btn">Huỷ</button>
+        <button id="signup-submit" class="btn btn-primary" value="default">Đăng ký</button>
+      </menu>
+
+      <p style="margin:8px 0 0; font-size:14px">
+        Đã có tài khoản?
+        <a href="#" id="signup-to-login">Đăng nhập</a>
+      </p>
+    </form>
+  </dialog>
+
+  <template id="practice-card-template">
+    <article class="card practice-card" role="listitem">
+      <div class="card-head">
+        <span class="badge level-badge" data-level></span>
+        <h3 class="card-title" data-title></h3>
+      </div>
+      <p class="card-meta" data-meta></p>
+      <p class="card-desc" data-desc></p>
+      <ul class="practice-tags" data-tags></ul>
+      <div class="card-actions">
+        <button class="btn btn-primary" data-start>Bắt đầu luyện</button>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" data-resource hidden>Tài liệu tham khảo</a>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="./practice.js"></script>
+</body>
+</html>
